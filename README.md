@@ -2,6 +2,12 @@
 
 **Language**: **English** | [简体中文 (README.zh-CN.md)](README.zh-CN.md)
 
+## Help Us Test the Free-Tier Limits
+
+> Help us test the free-tier limits: This project uses the Google AI Studio free tier. Selection translation defaults to gemini-3.5-flash-lite, falling back to gemini-flash-lite-latest, then gemini-3.5-flash on rate limits or failures; live captions use models/gemini-4-live-translate. We don't yet know the real daily limit. Please share: how many translations per day, when you hit the limit, whether fallback triggered, and which model was used.
+
+> Please include in your report: 1) approximate translations per day, 2) the exact limit message, 3) whether fallback triggered and which model was finally used.
+
 A lightweight Windows desktop companion featuring a **3D neon-crystal floating orb**, **system-wide silent text selection translator**, and **real-time system audio bilingual captions** — styled in unified dark midnight-blue glass with rainbow neon borders and automatic English / Simplified Chinese localization.
 
 ---
