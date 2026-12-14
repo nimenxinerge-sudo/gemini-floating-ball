@@ -80,3 +80,4 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 - 源代码与默认配置文件不包含任何 API Key、用户路径或个人隐私数据。
 - 所有本地密钥、使用记录（`usage-stats.json`）、划词历史（`selection-history.json`）与个人配置文件（`config.ini`）均只保存在你的本地设备。
+
