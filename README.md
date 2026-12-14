@@ -1,5 +1,7 @@
 # Gemini 桌面悬浮球（中文升级版）
 
+> English version: [gemini-floating-ball-en](https://github.com/nimenxinerge-sudo/gemini-floating-ball-en)
+
 一款基于 Windows 原生编译环境构建的轻量级 3D 立体桌面悬浮助手，集成了四套视觉主题、靠边自动半隐藏、全域划词翻译（支持自定义快捷指令与近百条历史回溯）、多平台大模型接口兼容、每日 Token 用量统计，以及系统音频实时双语字幕。
 
 ## 实机界面预览
