@@ -1,125 +1,80 @@
-# Gemini Floating Ball
+# Gemini 桌面悬浮球（中文升级版）
 
-**Language**: **English** | [简体中文 (README.zh-CN.md)](README.zh-CN.md)
+一款基于 Windows 原生编译环境构建的轻量级 3D 立体桌面悬浮助手，集成了四套视觉主题、靠边自动半隐藏、全域划词翻译（支持自定义快捷指令与近百条历史回溯）、多平台大模型接口兼容、每日 Token 用量统计，以及系统音频实时双语字幕。
 
-## Help Us Test the Free-Tier Limits
+## 实机界面预览
 
-> Help us test the free-tier limits: This project uses the Google AI Studio free tier. Selection translation defaults to gemini-3.5-flash-lite, falling back to gemini-flash-lite-latest, then gemini-3.5-flash on rate limits or failures; live captions use models/gemini-4-live-translate. We don't yet know the real daily limit. Please share: how many translations per day, when you hit the limit, whether fallback triggered, and which model was used.
+| 右键彩虹玻璃菜单 | 四套主题风格对比 |
+| :---: | :---: |
+| ![右键菜单](docs/screenshots/menu.png) | ![主题对比](docs/screenshots/themes.png) |
 
-> Please include in your report: 1) approximate translations per day, 2) the exact limit message, 3) whether fallback triggered and which model was finally used.
+| 划词胶囊工具条与结果卡片 | 实时双语字幕与多模型设置 |
+| :---: | :---: |
+| ![划词翻译](docs/screenshots/selection.png) | ![字幕与设置](docs/screenshots/captions.png) |
 
-A lightweight Windows desktop companion featuring a **3D neon-crystal floating orb**, **system-wide silent text selection translator**, and **real-time system audio bilingual captions** — styled in unified dark midnight-blue glass with rainbow neon borders and automatic English / Simplified Chinese localization.
+| 工作台：每日用量、历史与外观控制 |
+| :---: |
+| ![工作台](docs/screenshots/dashboard.png) |
 
----
+## 核心特性
 
-## Screenshots
+- **四层遮挡 3D 动效悬浮球**：内置倾斜立体光环与左键 360° 流光动效、右键光环下沉底座展开菜单，无后台持续空转占用。
+- **外观风格与交互自定义**：
+  - 四套主题：`彩虹霓虹`、`冰川蓝`、`曜石极简`、`浅色磨砂`
+  - 三档尺寸与透明度：`小号 (56px)` / `中号 (68px)` / `大号 (82px)`，`60%` / `80%` / `100%` 空闲透明度
+  - 靠边自动半隐藏：拖动到屏幕左右边缘自动贴靠吸附，离开后半隐藏，鼠标移入即平滑滑出
+- **全域划词翻译与自定义快捷指令**：
+  - 在浏览器、PDF、编辑器或任意支持选中文字的应用中划词后自动弹出胶囊条（`翻译`、`解释`、`总结`、`润色` 及自定义指令如 `纠错`、`白话`，支持一键 `问 Gemini`）。
+  - 所有交互逻辑自动联动，退出悬浮球时自动通过作业对象与事件通知同步关闭划词后台，不残留孤立进程。
+- **八大目标语种全局切换**：支持 `中文`、`英语`、`日语`、`韩语`、`西语`、`法语`、`德语`、`葡语`，划词提示词与实时双语字幕目标语言同步生效。
+- **多大模型接口兼容**：
+  - 原生 **Google Gemini** 接口（含 `gemini-3.5-flash-lite` 自动回退）
+  - 标准 OpenAI 兼容 `/chat/completions` 接口预设：**OpenAI**、**OpenRouter**、**DeepSeek**、**Ollama（本地免密）** 以及自定义 `Base URL` 与 `Model`
+  - 本地加密存储：API Key 使用 Windows DPAPI（`DataProtectionScope.CurrentUser`）加密保存于 `%LOCALAPPDATA%\GeminiFloatingBallZh\captions-key.dat`，不上传、不明文落盘。
+- **综合工作台面板**：
+  - `Token 用量`：统计今日调用次数、输入/输出 Token 及近 7 日柱状趋势图与功能/模型分布
+  - `划词历史`：保留最近 100 条划词源文本与处理结果，支持检索与一键复制
+  - `自定义指令`：可视化开关与编辑 2 个自定义划词槽位提示词
+  - `外观风格`：实时切换主题、尺寸、透明度与靠边半隐藏并热更新悬浮球
+- **实时双语字幕**：通过 WASAPI 回环采集系统播放音频并接入 Gemini Live 实时语音转译，支持隐藏原文、三档字号与完整字幕历史记录（需本机安装 Node.js 22+）。
 
-| Context Menu | Live Captions & API Key Settings | Selection Toolbar & Result Card |
-|---|---|---|
-| ![Context Menu](docs/screenshots/en_menu.png) | ![Live Captions & Settings](docs/screenshots/en_captions.png) | ![Selection Toolbar & Result](docs/screenshots/en_selection.png) |
+## 环境要求与一键编译
 
----
+- 系统：Windows 10 / 11（内置 .NET Framework 4.x `csc.exe`，无需额外安装 Visual Studio）
+- 实时双语字幕可选项：Node.js 22+
+- 客户端联动可选项：Google Gemini 官方 Windows 客户端
 
-## Highlights
-
-1. **Automatic & Live Bilingual UI (EN / ZH-CN)**
-   - Automatically detects Windows display language on launch (`CultureInfo.CurrentUICulture`: Simplified Chinese on `zh-*` systems, English on all other systems).
-   - Cycle **Auto (System) / Simplified Chinese / English** directly from the floating ball context menu without restarting, or launch with `--lang=en` / `--lang=zh`.
-   - Prompt instructions for Explain/Summarize and default caption target language adapt dynamically to the active UI language, with responsive button/panel sizing so English text never clips.
-2. **4-Layer 3D Crystal Star & Orbit Animations**
-   - Frameless transparent overlay with zero idle render loop overhead. Hover scales to 105%, press dips to 95%, and left-click triggers a 360-degree rainbow light trail along a `-24°` tilted orbit while toggling the official Gemini desktop app.
-   - Opening the context menu smoothly drops the ring into a glowing levitation dock beneath the star, and recovers cleanly when dismissed.
-3. **Unified Rainbow Neon-Glass Popups**
-   - **Context Menu**: Dark translucent glass panel with dual-layer rainbow border glow, linear vector icons, and smart auto-dismiss (click outside anywhere on desktop/other apps, drag out, press `Esc`, or click the orb again).
-   - **Selection Helper**: Silently monitors text selection across browsers, editors, and PDFs (no demo window or stray tray icon), offering **Translate**, **Explain**, **Summarize**, **Polish**, and **Ask Gemini** via direct HTTPS API calls.
-   - **Live Bilingual Captions**: Captures system loopback audio via Windows WASAPI, displays real-time source and translated lines in color-accented glass cards, and provides an expandable transcript history window.
-4. **Synchronized Lifecycle & Official App Watcher**
-   - Automatically starts and stops the background selection helper via shared memory and a Win32 Job Object (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`), preventing orphaned processes even on crash.
-   - Optional `--follow-gemini` mode watches both `GeminiAppLauncher` and `Gemini`: stays active while Gemini is minimized to the system tray and exits cleanly together only when Gemini fully closes.
-
----
-
-## Routing & Quota Architecture
-
-| Entry Point | Transport / Target | Quota Used |
-|---|---|---|
-| Selection Popup (**Translate / Explain / Summarize / Polish**) | Direct Google Gemini REST API (`gemini-3.5-flash-lite` with fallback) | Local saved Gemini API Key |
-| Context Menu (**Live Bilingual Captions**) | Direct Google Live Translate WebSocket (`models/gemini-4-live-translate`) | Same local Gemini API Key |
-| **Ask Gemini** & Menu (**Screenshot / Translate / Summarize to Gemini**) | Official local Gemini Windows desktop app | Desktop Gemini account |
-
----
-
-## Requirements
-
-- **OS**: Windows 10 or Windows 11 (uses built-in `.NET Framework 4.x`; no Visual Studio required).
-- **Gemini API Key**: Required for selection AI actions and live captions (obtainable from Google AI Studio).
-- **Node.js 22+** *(optional)*: Only needed if you use **Live Bilingual Captions** (built-in native `WebSocket` support). Selection actions use native HTTPS directly with zero Node.js dependency.
-- **Official Gemini Desktop App** *(optional)*: Needed for window toggle, Ask Gemini paste-in, and `--follow-gemini` sync.
-
----
-
-## Quick Start
-
-### 1. Build with Zero External Dependencies
-
-Run the included PowerShell build script from the repository root:
+在仓库根目录执行 PowerShell 构建脚本即可完成编译：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Compiled binaries (`dist\Gemini悬浮球.exe`, `dist\划词翻译体验版\Gemini划词翻译体验版.exe`) and runtime scripts will be generated under `dist\`.
+编译产物位于 `dist\` 目录：
+- 启动主程序：`dist\GeminiFloatingBall.exe`
+- 随官方 Gemini 桌面客户端自动启停：`dist\GeminiFloatingBall.exe --follow-gemini`
+- 安装开机自动跟随：`powershell -ExecutionPolicy Bypass -File .\scripts\InstallStartupSync.ps1`
 
-### 2. Configure API Key & Run
-
-1. Launch `dist\Gemini悬浮球.exe` (or `dist\启动Gemini悬浮球.vbs`).
-2. Right-click the floating orb, open **API Key & Caption Language**, enter your Gemini API Key, keep **Remember key** checked, and save.
-3. Highlight text in any application to use Translate, Explain, Summarize, Polish, or Ask Gemini.
-4. Switch UI language anytime from the **Language** item in the right-click menu, or pass `--lang=en` / `--lang=zh`.
-
-### 3. Follow Official Gemini Startup (Optional)
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\安装开机跟随自启.ps1
-powershell -ExecutionPolicy Bypass -File .\scripts\安装开机跟随自启.ps1 -Uninstall
-```
-
----
-
-## Repository Layout
+## 目录结构
 
 ```text
+.
+├── assets/                     # 悬浮球 3D 星体透明素材
+├── docs/screenshots/           # 实机界面预览图
+├── scripts/                    # 静默启动与开机跟随自启脚本
 ├── src/
-│   ├── Core/
-│   │   └── Localization.cs             # Shared EN/ZH-CN adapter (system locale + position.cfg)
-│   ├── Gemini悬浮球.cs                 # 3D floating orb, animations, rainbow menu & watcher
-│   └── 划词翻译体验版/
-│       ├── Gemini划词翻译.cs           # Selection monitor, floating bar, direct API & usage log
-│       ├── 实时字幕.cs                 # Shared neon-glass GDI+ renderer, captions & DPAPI settings
-│       └── 实时字幕.cjs                # Node.js WebSocket client for real-time audio translation
-├── assets/
-│   └── gemini_star_body.png            # 3D crystal star image embedded into main executable
-├── docs/screenshots/                   # Rendered English & Chinese UI previews
-├── scripts/
-│   ├── 启动Gemini悬浮球.vbs            # Silent windowless launcher
-│   └── 安装开机跟随自启.ps1            # Windows Startup shortcut installer / uninstaller
-├── build.ps1                           # Zero-dependency .NET 4.x build script
-├── config.example.json                 # Reference configuration & model schema (no real keys)
-├── .gitignore                          # Excludes binaries, encrypted keys, configs & logs
-├── LICENSE                             # MIT License
-├── README.md                           # English documentation (default GitHub landing page)
-└── README.zh-CN.md                     # Simplified Chinese documentation
+│   ├── Core/AppConfig.cs       # 配置读写、历史记录、用量与自定义指令存储
+│   ├── GeminiFloatingBall.cs   # 3D 悬浮球主界面、右键菜单与生命周期管控
+│   └── SelectionHelper/
+│       ├── SelectionHelper.cs  # 全局划词监听、多模型请求与结果卡片
+│       ├── LiveCaptions.cs     # 实时双语字幕与 API/模型/语种设置窗
+│       ├── LiveCaptionsWorker.cjs # Gemini Live WebSocket 音频字幕桥接脚本
+│       └── InsightsDashboard.cs   # 工作台 4 标签页（用量/历史/指令/外观）
+├── build.ps1                   # Windows 单命令编译脚本
+└── config.example.json         # 配置字段说明参考
 ```
 
----
+## 安全与隐私声明
 
-## Privacy & Security
-
-- This repository contains **zero** API keys, credentials, personal paths, or usage history.
-- Saved API keys are encrypted locally per Windows user via DPAPI (`%LOCALAPPDATA%\GeminiFloatingBall\captions-key.dat`), and `.gitignore` excludes all `.dat`, `.cfg`, `.log`, `.exe`, and local usage files by default.
-
----
-
-## License
-
-Released under the [MIT License](LICENSE).
+- 源代码与默认配置文件不包含任何 API Key、用户路径或个人隐私数据。
+- 所有本地密钥、使用记录（`usage-stats.json`）、划词历史（`selection-history.json`）与个人配置文件（`config.ini`）均只保存在你的本地设备。
