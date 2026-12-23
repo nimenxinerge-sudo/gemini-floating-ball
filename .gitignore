@@ -1,16 +1,19 @@
 # Build artifacts and runtime outputs
 dist/
+node_modules/
 *.exe
 *.pdb
 *.tmp
 
-# Local keys, settings, logs, and history (never commit)
+# Local keys, settings, logs, and usage stats (never commit)
 *.dat
 captions-key.dat
+voice-key.dat
 config.ini
 *.cfg
 *.ini
 *.log
+划词用量统计.json
 usage-stats.json
 selection-history.json
 custom-prompts.json
