@@ -4,7 +4,7 @@
 
 $ErrorActionPreference = 'Stop'
 $startupDir = [Environment]::GetFolderPath('Startup')
-$shortcutPath = Join-Path $startupDir 'GeminiFloatingBallZhSync.lnk'
+$shortcutPath = Join-Path $startupDir 'GeminiFloatingBallV3Sync.lnk'
 
 if ($Uninstall) {
     if (Test-Path $shortcutPath) {
@@ -17,7 +17,7 @@ if ($Uninstall) {
 }
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$exePath = Join-Path $repoRoot 'dist\GeminiFloatingBall.exe'
+$exePath = Join-Path $repoRoot 'dist\Gemini悬浮球.exe'
 if (-not (Test-Path $exePath)) {
     throw "未找到编译后的主程序：$exePath，请先运行 build.ps1。"
 }
